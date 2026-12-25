@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locations – Réveillon 2026</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #17212b; }
+    header { padding: 18px 20px 12px; }
+    h1 { font-size: 1.35rem; margin: 0 0 5px; }
+    p { margin: 0; color: #586574; font-size: .95rem; }
+    #map { height: min(72vh, 760px); min-height: 430px; width: 100%; }
+    .list { padding: 14px 18px 22px; max-width: 760px; margin: auto; }
+    .item { padding: 12px 0; border-bottom: 1px solid #e6e9ed; }
+    .item strong { display: block; margin-bottom: 3px; }
+    a { color: #145bb8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .note { font-size: .82rem; margin-top: 12px; color: #6b7280; }
+    .leaflet-popup-content { line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Locations – Réveillon 2026</h1>
+    <p>Nord (59) · Du 30 décembre 2026 au 1er janvier 2027 · 5 annonces</p>
+  </header>
+  <div id="map" aria-label="Carte interactive des annonces de location"></div>
+  <section class="list">
+    <div class="item"><strong>Le gîte des Remparts</strong>Le Quesnoy · <a href="https://www.airbnb.fr/rooms/16924177" target="_blank" rel="noopener">Voir l’annonce Airbnb</a></div>
+    <div class="item"><strong>Annonce Airbnb – 3 chambres</strong>Artres · <a href="https://www.airbnb.fr/rooms/1502134716726279641" target="_blank" rel="noopener">Voir l’annonce Airbnb</a></div>
+    <div class="item"><strong>COM HOME</strong>Sin-le-Noble · <a href="https://www.booking.com/hotel/fr/com-home.fr.html" target="_blank" rel="noopener">Voir l’annonce Booking.com</a></div>
+    <div class="item"><strong>Maison de ville</strong>Cambrai · <a href="https://www.booking.com/hotel/fr/maison-de-ville-cambrai.fr.html" target="_blank" rel="noopener">Voir l’annonce Booking.com</a></div>
+    <div class="item"><strong>Maison Solesmes nord</strong>Solesmes · <a href="https://www.airbnb.fr/rooms/1599842878576228852" target="_blank" rel="noopener">Voir l’annonce Airbnb</a></div>
+    <p class="note">Les repères indiquent uniquement le centre approximatif de chaque commune. L’adresse exacte des logements n’est pas connue. La carte utilise OpenStreetMap et la bibliothèque Leaflet, avec connexion Internet requise.</p>
+  </section>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const places = [
+      { name: "Le gîte des Remparts", city: "Le Quesnoy", lat: 50.2472, lon: 3.6364, platform: "Airbnb", url: "https://www.airbnb.fr/rooms/16924177" },
+      { name: "Annonce Airbnb – 3 chambres", city: "Artres", lat: 50.2942, lon: 3.5406, platform: "Airbnb", url: "https://www.airbnb.fr/rooms/1502134716726279641" },
+      { name: "COM HOME", city: "Sin-le-Noble", lat: 50.3618, lon: 3.1158, platform: "Booking.com", url: "https://www.booking.com/hotel/fr/com-home.fr.html" },
+      { name: "Maison de ville", city: "Cambrai", lat: 50.1766, lon: 3.2350, platform: "Booking.com", url: "https://www.booking.com/hotel/fr/maison-de-ville-cambrai.fr.html" },
+      { name: "Maison Solesmes nord", city: "Solesmes", lat: 50.1852, lon: 3.4974, platform: "Airbnb", url: "https://www.airbnb.fr/rooms/1599842878576228852" }
+    ];
+    const map = L.map('map');
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    const markers = places.map(place => {
+      const marker = L.marker([place.lat, place.lon]).addTo(map);
+      marker.bindPopup(`<strong>${place.name}</strong><br>${place.city}<br>${place.platform}<br><a href="${place.url}" target="_blank" rel="noopener">Ouvrir l’annonce</a>`);
+      return marker;
+    });
+    const group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.18));
+  </script>
+</body>
+</html>
